@@ -4,10 +4,10 @@
 
 | Component | Description | Status |
 |-----------|-------------|--------|
-| [*Taranos Core*](https://github.com/taranos/x-core) | JVM-based core microservice package | EXPERIMENTAL |
-| [*Taranos Reference Server*](https://github.com/taranos/x-refserver) | Minimal JVM-based web API service wrapper for Core | EXPERIMENTAL |
-| [*Taranos Pseudo-API*](https://github.com/taranos/x-papi) | A Python package with high-level API for demos and tooling | EXPERIMENTAL |
-| [*Taranos Swagger Spec*](https://github.com/taranos/x-api) | Swagger definition for the Taranos web APIs | TBD (available soon) |
+| [*Taranos Core*](https://github.com/taranos/taranoscsf-core) | JVM-based core microservice package | EXPERIMENTAL |
+| [*Taranos Reference Server*](https://github.com/taranos/taranoscsf-refserver) | Minimal JVM-based web API service wrapper for Core | EXPERIMENTAL |
+| [*Taranos Pseudo-API*](https://github.com/taranos/taranoscsf-papi) | A Python package with high-level API for demos and tooling | EXPERIMENTAL |
+| [*Taranos Swagger Spec*](https://github.com/taranos/taranoscsf-api) | Swagger definition for the Taranos web APIs | TBD (available soon) |
 | Taranos Basic Client | Project-standard multi-platform sonification rendering client and GUI | TBD |
 | Taranos Interface Bridge | A client bridge to one or more open sound device interfaces such as OSC, MIDI, or other audio synthesis technologies (e.g. SuperCollider) | TBD |
 
