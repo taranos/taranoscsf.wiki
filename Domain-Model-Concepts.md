@@ -117,9 +117,13 @@ A **wavefield** is a simulation of a physical sound pressure field of practicall
 
 - It has the potential to provide a direct analogy for real-world sonification experiments that involve the distribution of sound emitting components over a wide area. 
 
-Wavefields come in a choice of geometries.  The geometry essentially influences how the wavefield model interprets positional coordinates and thus how distance-based loudness attenuation is calculated. The choice should be consistent with client application expectations.  Currently there are two options:
+Wavefields come in a choice of geometries.  The geometry essentially influences how the wavefield model interprets positional coordinates and thus how distance-based loudness attenuation is calculated.
 
-- 2S = "2-dimensional, spherical".  This is the default geometry if one is not specified.  In this geometry, the wavefield is modeled as a sphere and subjects and probes occupy points on its surface.  Positional coordinates are interpreted as unit-latitude/unit-longitude pairs where {0, 0} can be considered the intersection of the wavefield's equator and prime meridian and positive values are "north" or "east" respectively.  A spherical geometry has the following useful characteristics:
+Wavefield coordinates use axis values in the real number range -1.0 to 1.0 inclusive where 0.0 is the origin of the axis.  For example, for a wavefield with a 2D geometry the "center" of the field would be coordinates {0.0, 0.0}.  Client applications are free to use whatever coordinate systems they desire but they must be normalized to this standard range for use with the Taranos APIs.
+
+The choice of wavefield geometry should be consistent with client application expectations.  Currently there are two options:
+
+- 2S = "2-dimensional, spherical".  This is the default geometry if one is not specified.  In this geometry, the wavefield is modeled as a sphere and subjects and probes occupy points on its surface.  Positional coordinates are interpreted as latitude/longitude pairs where {0.0, 0.0} can be considered the intersection of the wavefield's equator and prime meridian and where positive values are "north" or "east" respectively.  A spherical geometry has the following useful characteristics:
 
 	- It is finite yet unbounded.  Subjects and probes in constant linear motion can be modeled without concern that they may exit the extents of the wavefield.
 	
@@ -127,10 +131,11 @@ Wavefields come in a choice of geometries.  The geometry essentially influences 
 	
 	- Spherical surfaces tend to provide more practical projections onto 2-dimensional graphics planes than do planar surfaces of the same surface area due to the latter's requirement of more frequent panning and zooming to observe the entire field. This is relevant only to rendering clients with graphical user interfaces.
 
-- 2P = "2-dimensional, planar".  In this geometry, subjects and probes occupy points on the surface of a bounded Euclidean plane.  Positional coordinates are interpreted as unit-x/unit-y pairs where {0, 0} is the center of the plane.  The antipode distance specifies the width/height of the plane.  Planar geometry has the following notable characteristics:
+- 2P = "2-dimensional, planar".  In this geometry, subjects and probes occupy points on the surface of a bounded Euclidean plane.  Positional coordinates are interpreted as x/y pairs where {0.0, 0.0} is the center of the plane.  The antipode distance specifies the width/height of the plane.  Planar geometry has the following notable characteristics:
+
 	- Possibly easier to conceptualize than spherical.
 	
-	- Simplest in terms of mapping unit coordinates to known distances.  For instance, in a plane configured with an antipode distance of 2000 meters, coordinate {0.5, 0} maps to 500 meters to the north of the center.
+	- Simplest in terms of mapping coordinates to known distances.  For instance, in a plane configured with an antipode distance of 2000 meters, coordinate {0.5, 0} maps to 500 meters to the north of the center.
 	
 	- Preferred when mapping the Taranos geometry to other external bound Euclidean coordinate spaces.
 
