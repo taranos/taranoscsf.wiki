@@ -12,7 +12,7 @@ As the Taranos Project is an evolutionary work in progress the information below
 |---|
 |[**Building the Framework**](Building-CSF)|
 |[**Domain Model Concepts**](Domain-Model-Concepts)|
-|[**Pseudo-API Tutorial**](PAPI-Tutorial)|
+|[**Pseudo-API Tutorials**](PAPI-Tutorials)|
 |[**FAQ**](FAQ)|
 |[**Project Status**](Project-Status)|
 
