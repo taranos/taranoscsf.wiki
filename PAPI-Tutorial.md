@@ -1,3 +1,0 @@
-# _Taranos:CSF_ - Pseudo-API Tutorial
-
-> Coming soon...
