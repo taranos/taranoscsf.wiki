@@ -3,6 +3,8 @@ The easiest way to learn about the capabilities of the Taranos services is to se
 
 All of the source code for the tutorials is included with the taranoscsf-refserver distribution in the papi/tutorials directory.
 
+The author recommends running the tutorial with the help of a stepwise debugger such as the [free edition of PyCharm by JetBrains](https://www.jetbrains.com/pycharm).
+
 |Tutorial Name|Description|
 |---|---|
 |[**#1 - Switched-On Taranos**](https://github.com/taranos/taranoscsf-refserver/blob/master/papi/tutorials/Tutorial1.py)|Learn the basics of PAPI usage, field emitters, field samplers and envelopes.|
