@@ -20,11 +20,11 @@ Access to wavefield simulation layer elements is provided by the *Rendering API*
 ## Simulation Cells
 The fundamental unit of simulation and persistence in Taranos CSF is the *cell*.  Cells are containers for all objects owned by a particular *access principal* (e.g. a single user).  An access principal may own at most one cell, although it may be granted access to any number of other non-owned cells.  Destruction of a cell will result in irreversible destruction of all objects owned by it and therefore all objects owned by its access principal.
 
-> EXPERIMENTAL: Currently [January 2017], Taranos Reference Server only supports a single implicit access principal.
+> EXPERIMENTAL: Currently [January 2018], Taranos Reference Server only supports a single implicit access principal.
 
-> EXPERIMENTAL: Currently [January 2017], Taranos Core supports only a single default cell.
+> EXPERIMENTAL: Currently [January 2018], Taranos Core supports only a single default cell.
 
-> EXPERIMENTAL: Currently [January 2017], Taranos Core supports only in-memory cell persistence.
+> EXPERIMENTAL: Currently [January 2018], Taranos Core supports only in-memory cell persistence.
 
 ### About simulation models
 Within a cell, *models* are the next level of persistence.  They are responsible for maintaining all objects, or *model elements*, related to a particular concern.  Currently, there are two kinds of models:
@@ -85,24 +85,24 @@ The format of a typed-key is:
 
 	Where <key-type-string> is one of:
 
-        Field Model                     Trunk Model
-        -----------                     -----------
-		"f"	 -- field					"t"    -- trunk								
-		"fe" -- field emitter			"si"   -- signal interface
-		"fo" -- field oscillator		"sp"   -- signal port
-		"s"  -- subject					"ss"   -- signal source
-		"se" -- subject emitter			"sk"   -- signal sink
-		"so" -- subject oscillator		"sl"   -- signal link
-		"p"  -- probe					"st"   -- signal tap
-		"pc" -- probe collector			"sss"  -- signal multisplitter
-		"pe" -- probe emitter			"skm"  -- signal multimixer
-		"po" -- probe oscillator		"smi"  -- signal input (modulator)
-										"smb"  -- signal bridge (modulator)
-										"smo"  -- signal output (modulator)
-										"smf"  -- signal multifilter (modulator)
-										"smm"  -- signal multimeter (modulator)
-										"smpe" -- emitter patch (modulator)
-										"smpo" -- oscillator patch (modulator)
+        	Field Model                     Trunk Model
+        	-----------                     -----------
+		"f"	 -- field		"t"    -- trunk								
+		"fe" -- field emitter		"si"   -- signal interface
+		"fo" -- field oscillator	"sp"   -- signal port
+		"s"  -- subject			"ss"   -- signal source
+		"se" -- subject emitter		"sk"   -- signal sink
+		"so" -- subject oscillator	"sl"   -- signal link
+		"p"  -- probe			"st"   -- signal tap
+		"pc" -- probe collector		"sss"  -- signal multisplitter
+		"pe" -- probe emitter		"skm"  -- signal multimixer
+		"po" -- probe oscillator	"smi"  -- signal input (modulator)
+						"smb"  -- signal bridge (modulator)
+						"smo"  -- signal output (modulator)
+						"smf"  -- signal multifilter (modulator)
+						"smm"  -- signal multimeter (modulator)
+						"smpe" -- emitter patch (modulator)
+						"smpo" -- oscillator patch (modulator)
 
 ## Rendering Model/Simulation Layer
 
@@ -219,11 +219,11 @@ Below is a pseudo-API example of simple wavefield reporting:
 	# wavefield position {0, 0} using a sampler with a half-size collector area:
 	waveform_reports = report_waveforms(field_key=my_field_key, position=[0.0, 0.0], acoustic_a=0.5)
     nearest_waveform_report = waveform_reports[0]
-    loudness = waveform_report['q']['l']
-    pitch = waveform_report['q']['p']
-    period = waveform_report['q']['r']
-    shape = waveform_report['q']['s']
-    tone = waveform_report['q']['t']
+    loudness = nearest_waveform_report ['q']['l']
+    pitch = nearest_waveform_report ['q']['p']
+    period = nearest_waveform_report ['q']['r']
+    shape = nearest_waveform_report ['q']['s']
+    tone = nearest_waveform_report ['q']['t']
 
 
 A **waveset** is not a model element but rather a reference to foreign data whose implementation is the responsibility of rendering clients.  They are represented by *waveset identifier* strings within waveform reports and it is expected that a waveset adds sound performance context to the reported values of the *shape* and *tone* waveform qualities.  For example, a waveset identifier may identify the filename of an audio wavetable bundle where the shape quality represents an index to a particular wavetable and the tone quality represents a particular performance filter or effect to apply to it.
